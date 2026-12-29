@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MessageCircle, Phone, Send } from 'lucide-react'
+import { trackEvent } from '../../lib/analytics'
 import { buildWhatsAppUrl, getCopy, localePath, siteConfig } from '../../lib/redesign'
 
 export default function MobileActionBar({ lang = 'bn', onNavigate }) {
@@ -32,7 +33,11 @@ export default function MobileActionBar({ lang = 'bn', onNavigate }) {
 
   return (
     <div className="dg-mobile-bar" role="region" aria-label={c.nav.contact}>
-      <a href={`tel:${siteConfig.phonePrimary}`} className="dg-mobile-bar-btn">
+      <a
+        href={`tel:${siteConfig.phonePrimary}`}
+        className="dg-mobile-bar-btn"
+        onClick={() => trackEvent('call_click', { location: 'mobile_bar' })}
+      >
         <Phone size={18} aria-hidden="true" />
         <span>{c.nav.call}</span>
       </a>
@@ -41,6 +46,7 @@ export default function MobileActionBar({ lang = 'bn', onNavigate }) {
         target="_blank"
         rel="noopener noreferrer"
         className="dg-mobile-bar-btn"
+        onClick={() => trackEvent('whatsapp_click', { location: 'mobile_bar' })}
       >
         <MessageCircle size={18} aria-hidden="true" />
         <span>WhatsApp</span>

@@ -1,4 +1,5 @@
 import Button from './Button'
+import { trackEvent } from '../../lib/analytics'
 import { buildWhatsAppUrl, getCopy, getCtaLabel, localePath } from '../../lib/redesign'
 
 export default function CTABand({ lang = 'bn', heading, onNavigate }) {
@@ -26,6 +27,7 @@ export default function CTABand({ lang = 'bn', heading, onNavigate }) {
             variant="secondary"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'cta_band' })}
           >
             {c.cta.secondary}
           </Button>

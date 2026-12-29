@@ -17,6 +17,7 @@ import {
   localePath,
   projectsData,
 } from '../lib/redesign'
+import { trackEvent } from '../lib/analytics'
 
 const WHY_ICONS = [Sprout, Stethoscope, Layers]
 
@@ -59,6 +60,7 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
                 variant="secondary"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'hero' })}
               >
                 {c.nav.whatsapp}
               </Button>

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run check:content && vite build",
+    "build": "npm run check:content && vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "check:content": "node scripts/check-content.mjs",
     "test:worker": "node scripts/test-worker.mjs",

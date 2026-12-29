@@ -1,5 +1,6 @@
 import { LogoMark } from '../ui/Logo'
 import { socialIcons } from '../ui/socialIcons'
+import { trackEvent } from '../../lib/analytics'
 import { getActiveSocials, getCopy, localePath, siteConfig } from '../../lib/redesign'
 
 export default function Footer({ lang = 'bn', onNavigate }) {
@@ -72,12 +73,20 @@ export default function Footer({ lang = 'bn', onNavigate }) {
             <strong>{c.footer.contactHeading}</strong>
             <ul className="dg-footer-list">
               <li>
-                <a href={`tel:${siteConfig.phonePrimary}`} className="dg-footer-link">
+                <a
+                  href={`tel:${siteConfig.phonePrimary}`}
+                  className="dg-footer-link"
+                  onClick={() => trackEvent('call_click', { location: 'footer', line: 'primary' })}
+                >
                   {siteConfig.phonePrimary}
                 </a>
               </li>
               <li>
-                <a href={`tel:${siteConfig.phoneSecondary}`} className="dg-footer-link">
+                <a
+                  href={`tel:${siteConfig.phoneSecondary}`}
+                  className="dg-footer-link"
+                  onClick={() => trackEvent('call_click', { location: 'footer', line: 'secondary' })}
+                >
                   {siteConfig.phoneSecondary}
                 </a>
               </li>

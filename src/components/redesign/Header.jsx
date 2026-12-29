@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { LogoMark } from '../ui/Logo'
 import Button from './Button'
+import { trackEvent } from '../../lib/analytics'
 import {
   alternateLangPath,
   getCopy,
@@ -67,7 +68,8 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
     return norm(currentPath) === norm(href)
   }
 
-  const go = (e, href) => {
+  const go = (e, href, eventName) => {
+    if (eventName) trackEvent(eventName, { from: lang, to: href })
     setDrawerOpen(false)
     setServicesOpen(false)
     if (onNavigate && href.startsWith('/')) {
@@ -140,7 +142,7 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
               href={langSwitchHref}
               className="dg-lang-switch"
               aria-label={c.nav.langSwitchLabel}
-              onClick={(e) => go(e, langSwitchHref)}
+              onClick={(e) => go(e, langSwitchHref, 'language_switch')}
             >
               {c.nav.langSwitch}
             </a>
@@ -154,7 +156,7 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
               href={langSwitchHref}
               className="dg-lang-switch"
               aria-label={c.nav.langSwitchLabel}
-              onClick={(e) => go(e, langSwitchHref)}
+              onClick={(e) => go(e, langSwitchHref, 'language_switch')}
             >
               {c.nav.langSwitch}
             </a>

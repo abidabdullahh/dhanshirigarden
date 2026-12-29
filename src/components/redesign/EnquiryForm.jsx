@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import Button from './Button'
+import { trackEvent } from '../../lib/analytics'
 import {
   buildWhatsAppUrl,
   getCopy,
@@ -97,6 +98,7 @@ export default function EnquiryForm({ lang = 'bn', defaultService = '' }) {
 
         const res = await fetch(endpoint, { method: 'POST', body })
         if (res.ok) {
+          trackEvent('form_submit', { service: values.service, mode: 'endpoint' })
           setStatus('success')
           return
         }
@@ -120,6 +122,7 @@ export default function EnquiryForm({ lang = 'bn', defaultService = '' }) {
     if (photo) lines.push(`${f.photo}: (${photo.name})`)
 
     const url = buildWhatsAppUrl(lines.join('\n'))
+    trackEvent('form_submit', { service: values.service, mode: 'whatsapp' })
     setWhatsappHref(url)
     setStatus('whatsapp')
     window.open(url, '_blank', 'noopener,noreferrer')

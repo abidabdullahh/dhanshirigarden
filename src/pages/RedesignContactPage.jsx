@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { EnquiryForm, Layout } from '../components/redesign'
+import { trackEvent } from '../lib/analytics'
 import { buildWhatsAppUrl, getCopy, localePath, siteConfig } from '../lib/redesign'
 
 export default function RedesignContactPage({ lang = 'bn', onNavigate }) {
@@ -38,11 +39,19 @@ export default function RedesignContactPage({ lang = 'bn', onNavigate }) {
               <div className="dg-contact-list">
                 <div className="dg-contact-item">
                   <strong>{cp.phonesLabel}</strong>
-                  <a href={`tel:${siteConfig.phonePrimary}`} className="dg-contact-link">
+                  <a
+                    href={`tel:${siteConfig.phonePrimary}`}
+                    className="dg-contact-link"
+                    onClick={() => trackEvent('call_click', { location: 'contact_page', line: 'primary' })}
+                  >
                     <Phone size={18} aria-hidden="true" />
                     <span>{siteConfig.phonePrimary}</span>
                   </a>
-                  <a href={`tel:${siteConfig.phoneSecondary}`} className="dg-contact-link">
+                  <a
+                    href={`tel:${siteConfig.phoneSecondary}`}
+                    className="dg-contact-link"
+                    onClick={() => trackEvent('call_click', { location: 'contact_page', line: 'secondary' })}
+                  >
                     <Phone size={18} aria-hidden="true" />
                     <span>{siteConfig.phoneSecondary}</span>
                   </a>
@@ -55,6 +64,7 @@ export default function RedesignContactPage({ lang = 'bn', onNavigate }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="dg-contact-link"
+                    onClick={() => trackEvent('whatsapp_click', { location: 'contact_page' })}
                   >
                     <MessageCircle size={18} aria-hidden="true" />
                     <span>{siteConfig.phonePrimary}</span>
