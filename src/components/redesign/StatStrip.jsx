@@ -11,7 +11,7 @@ export default function StatStrip({ lang = 'bn' }) {
   ]
 
   return (
-    <section className="dg-section" aria-label={c.stats.heading}>
+    <section className="dg-stats-section" aria-label={c.stats.heading}>
       <div className="dg-container">
         <div className="dg-stats">
           {items.map((item) => (

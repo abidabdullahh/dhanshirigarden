@@ -169,6 +169,62 @@ export const copy = {
       },
       whatsappPrefix: 'ধানসিঁড়ি গার্ডেন — পরামর্শ অনুরোধ',
     },
+    home: {
+      hero: {
+        title: 'আপনার ছাদ ও আঙিনা হোক সবুজের ঠিকানা',
+        text: 'ঢাকা ও নওগাঁয় ল্যান্ডস্কেপ ডিজাইন, ছাদবাগান, কার্পেট ঘাসের লন ও নিয়মিত বাগান পরিচর্যা।',
+        image: '/images/landscape/hero-rooftop-terrace-gulshan.jpg',
+        imageAlt: 'সবুজ গাছপালায় সাজানো আধুনিক ছাদবাগান',
+      },
+      servicesHeading: 'আমাদের সেবাসমূহ',
+      projectsHeading: 'আমাদের কাজ',
+      whyUs: {
+        heading: 'কেন ধানসিঁড়ি গার্ডেন',
+        items: [
+          { title: 'নিজস্ব নার্সারি' },
+          { title: 'কৃষি পরামর্শক' },
+          { title: 'নকশা থেকে পরিচর্যা' },
+        ],
+      },
+      founder: {
+        heading: 'প্রতিষ্ঠাতা ও নেতৃত্ব',
+        name: 'জনাব আমির আলী',
+        role: 'প্রতিষ্ঠাতা ও প্রধান কৃষি পরামর্শক',
+        image: '/amir-ali.jpg',
+        imageAlt: 'জনাব আমির আলী — ধানসিঁড়ি গার্ডেনের প্রতিষ্ঠাতা ও প্রধান কৃষি পরামর্শক',
+        linkLabel: 'আমাদের সম্পর্কে আরও জানুন',
+      },
+      plantDoctor: {
+        heading: 'উদ্ভিদ ডাক্তার',
+        text: 'গাছ অসুস্থ? ছবি তুলুন, পরামর্শ নিন।',
+        cta: 'উদ্ভিদ ডাক্তার খুলুন',
+      },
+      faqHeading: 'সচরাচর জিজ্ঞাসা',
+      faqs: [
+        {
+          q: 'কোন কোন এলাকায় কাজ করেন?',
+          a: 'ঢাকা ও নওগাঁ জুড়ে।',
+        },
+        {
+          q: 'ছাদবাগানে কী ব্যবস্থা রাখা হয়?',
+          a: 'ড্রেইনেজ ফিল্টার ও ওয়াটারপ্রুফিং।',
+        },
+        {
+          q: 'খরচ কত?',
+          a: 'জায়গার আকার ও নকশার ওপর নির্ভর করে; যোগাযোগ করুন।',
+        },
+      ],
+    },
+    contactPage: {
+      heading: 'যোগাযোগ',
+      intro: 'আপনার বাগান বা প্রকল্পের কথা জানান। আমরা দ্রুত যোগাযোগ করব।',
+      formHeading: 'পরামর্শের অনুরোধ পাঠান',
+      infoHeading: 'সরাসরি যোগাযোগ',
+      phonesLabel: 'ফোন',
+      whatsappLabel: 'হোয়াটসঅ্যাপ',
+      emailLabel: 'ইমেইল',
+      addressesLabel: 'ঠিকানা',
+    },
   },
   en: {
     brand: {
@@ -333,6 +389,62 @@ export const copy = {
         photoSize: 'Photo must be smaller than 5 MB.',
       },
       whatsappPrefix: 'Dhanshiri Garden — Enquiry',
+    },
+    home: {
+      hero: {
+        title: 'Make your rooftop and yard a home for green',
+        text: 'Landscape design, rooftop gardens, carpet-grass lawns and garden care in Dhaka and Naogaon.',
+        image: '/images/landscape/hero-rooftop-terrace-gulshan.jpg',
+        imageAlt: 'Modern rooftop garden with greenery',
+      },
+      servicesHeading: 'Our services',
+      projectsHeading: 'Our work',
+      whyUs: {
+        heading: 'Why us',
+        items: [
+          { title: 'Own nursery' },
+          { title: 'Agricultural consultant' },
+          { title: 'Design to care' },
+        ],
+      },
+      founder: {
+        heading: 'Founder',
+        name: 'Mr. Amir Ali',
+        role: 'Founder and chief agricultural consultant',
+        image: '/amir-ali.jpg',
+        imageAlt: 'Mr. Amir Ali, founder and chief agricultural consultant of Dhanshiri Garden',
+        linkLabel: 'More about us',
+      },
+      plantDoctor: {
+        heading: 'Plant Doctor',
+        text: 'Sick plant? Take a photo and get advice.',
+        cta: 'Open Plant Doctor',
+      },
+      faqHeading: 'Frequently asked questions',
+      faqs: [
+        {
+          q: 'Where do you work?',
+          a: 'Across Dhaka and Naogaon.',
+        },
+        {
+          q: 'What goes into a rooftop garden?',
+          a: 'A drainage filter and waterproofing.',
+        },
+        {
+          q: 'What does it cost?',
+          a: 'It depends on area and design; contact us.',
+        },
+      ],
+    },
+    contactPage: {
+      heading: 'Contact',
+      intro: 'Tell us about your garden or project and we will get back to you.',
+      formHeading: 'Send an enquiry',
+      infoHeading: 'Direct contact',
+      phonesLabel: 'Phones',
+      whatsappLabel: 'WhatsApp',
+      emailLabel: 'Email',
+      addressesLabel: 'Addresses',
     },
   },
 }

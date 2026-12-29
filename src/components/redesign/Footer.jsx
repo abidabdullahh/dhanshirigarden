@@ -20,7 +20,7 @@ export default function Footer({ lang = 'bn', onNavigate }) {
         <div className="dg-footer-grid">
           <div>
             <div className="dg-logo" style={{ marginBottom: '0.5rem' }}>
-              <LogoMark className="size-9" />
+              <LogoMark className="dg-logo-mark" />
               <span>{c.brand.name}</span>
             </div>
             <p className="dg-muted dg-sm">{c.brand.tagline}</p>

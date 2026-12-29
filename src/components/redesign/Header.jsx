@@ -82,7 +82,7 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
       <header className={`dg-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="dg-container dg-header-inner">
           <a href={homeHref} className="dg-logo" onClick={(e) => go(e, homeHref)}>
-            <LogoMark className="size-9" />
+            <LogoMark className="dg-logo-mark" />
             <span>{c.brand.name}</span>
           </a>
 
