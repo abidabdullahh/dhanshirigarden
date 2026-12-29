@@ -7,13 +7,19 @@ import { CartProvider } from './lib/CartContext'
 import RedesignHomePage from './pages/RedesignHomePage'
 import RedesignContactPage from './pages/RedesignContactPage'
 
-// Code-split Dedicated Standalone Pages
+// Code-split Redesign Pages (§4)
+const RedesignServicesPage = lazy(() => import('./pages/RedesignServicesPage'))
+const RedesignServiceDetailPage = lazy(() => import('./pages/RedesignServiceDetailPage'))
+const RedesignAboutPage = lazy(() => import('./pages/RedesignAboutPage'))
+const RedesignProjectsPage = lazy(() => import('./pages/RedesignProjectsPage'))
+const RedesignGalleryPage = lazy(() => import('./pages/RedesignGalleryPage'))
+const RedesignBlogPage = lazy(() => import('./pages/RedesignBlogPage'))
+const RedesignPrivacyPage = lazy(() => import('./pages/RedesignPrivacyPage'))
+const RedesignNotFoundPage = lazy(() => import('./pages/RedesignNotFoundPage'))
+
+// Code-split Legacy Feature Pages (preserved per REDESIGN.md §0.1 rule 5)
 const StorePage = lazy(() => import('./pages/StorePage'))
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
-const ServicesPage = lazy(() => import('./pages/ServicesPage'))
-const AboutPage = lazy(() => import('./pages/AboutPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
-const BlogPage = lazy(() => import('./pages/BlogPage'))
 const ToolkitPage = lazy(() => import('./pages/ToolkitPage'))
 const PlantDoctorPage = lazy(() => import('./pages/PlantDoctorPage'))
 const StudioPage = lazy(() => import('./pages/StudioPage'))
@@ -32,9 +38,20 @@ function PageFallback() {
   )
 }
 
+const SERVICE_SLUGS = new Set([
+  'rooftop-garden',
+  'landscape-design',
+  'carpet-grass',
+  'vertical-garden',
+  'garden-care',
+])
+
 function MainContent() {
-  const { route, navigate } = useRouter()
+  const { route, pathname = '/', navigate } = useRouter()
   const { setLang } = useLocale()
+  const lang = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'bn'
+  const cleanPath =
+    pathname === '/en' ? '/' : pathname.replace(/^\/en(?=\/|$)/, '') || '/'
 
   const handleNavigate = (href) => {
     const nextLang = href === '/en' || href.startsWith('/en/') ? 'en' : 'bn'
@@ -44,15 +61,95 @@ function MainContent() {
 
   // Redesign Home (BN default + EN under /en/)
   if (route === '/' || route === '/en') {
-    return <RedesignHomePage lang={route === '/en' ? 'en' : 'bn'} onNavigate={handleNavigate} />
+    return <RedesignHomePage lang={lang} onNavigate={handleNavigate} />
   }
 
-  // Redesign Contact (BN default + EN under /en/contact)
+  // Redesign Contact
   if (route === '/contact' || route === '/en/contact') {
-    return <RedesignContactPage lang={route === '/en/contact' ? 'en' : 'bn'} onNavigate={handleNavigate} />
+    return <RedesignContactPage lang={lang} onNavigate={handleNavigate} />
   }
 
-  // Standalone Legacy Routes (kept intact per REDESIGN.md §0.1 rule 5 until Phase 3)
+  // Redesign Services overview + 5 service detail pages
+  if (route === '/services' || route === '/en/services') {
+    const serviceMatch = cleanPath.match(/^\/services\/([^/]+)$/)
+    if (serviceMatch) {
+      const slug = serviceMatch[1]
+      if (SERVICE_SLUGS.has(slug)) {
+        return (
+          <Suspense fallback={<PageFallback />}>
+            <RedesignServiceDetailPage slug={slug} lang={lang} onNavigate={handleNavigate} />
+          </Suspense>
+        )
+      }
+      return (
+        <Suspense fallback={<PageFallback />}>
+          <RedesignNotFoundPage lang={lang} onNavigate={handleNavigate} />
+        </Suspense>
+      )
+    }
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignServicesPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Redesign About
+  if (route === '/about' || route === '/en/about') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignAboutPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Redesign Projects + Case Study detail
+  if (route === '/projects' || route === '/en/projects') {
+    const projectMatch = cleanPath.match(/^\/projects\/([^/]+)$/)
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignProjectsPage
+          slug={projectMatch ? projectMatch[1] : ''}
+          lang={lang}
+          onNavigate={handleNavigate}
+        />
+      </Suspense>
+    )
+  }
+
+  // Redesign Gallery
+  if (route === '/gallery' || route === '/en/gallery') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignGalleryPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Redesign Blog + Article detail
+  if (route === '/blog' || route === '/en/blog') {
+    const blogMatch = cleanPath.match(/^\/blog\/([^/]+)$/)
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignBlogPage
+          slug={blogMatch ? blogMatch[1] : ''}
+          lang={lang}
+          onNavigate={handleNavigate}
+        />
+      </Suspense>
+    )
+  }
+
+  // Redesign Privacy
+  if (route === '/privacy' || route === '/en/privacy') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignPrivacyPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Standalone Legacy Feature Routes (preserved per REDESIGN.md §0.1 rule 5)
   if (route === '/store') {
     return (
       <Suspense fallback={<PageFallback />}>
@@ -60,38 +157,10 @@ function MainContent() {
       </Suspense>
     )
   }
-  if (route === '/services' || route === '/en/services') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <ServicesPage />
-      </Suspense>
-    )
-  }
-  if (route === '/projects' || route === '/en/projects') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <ProjectsPage />
-      </Suspense>
-    )
-  }
-  if (route === '/about' || route === '/en/about') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <AboutPage />
-      </Suspense>
-    )
-  }
   if (route === '/admin') {
     return (
       <Suspense fallback={<PageFallback />}>
         <AdminPage />
-      </Suspense>
-    )
-  }
-  if (route === '/blog' || route === '/en/blog') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <BlogPage />
       </Suspense>
     )
   }
@@ -124,8 +193,12 @@ function MainContent() {
     )
   }
 
-  // Fallback to Redesign Home
-  return <RedesignHomePage lang="bn" onNavigate={handleNavigate} />
+  // 404 Not Found
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <RedesignNotFoundPage lang={lang} onNavigate={handleNavigate} />
+    </Suspense>
+  )
 }
 
 export default function App() {

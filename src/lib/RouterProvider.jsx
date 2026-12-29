@@ -29,8 +29,14 @@ const KNOWN_ROUTES = [
   '/wiki',
 ]
 
+function normalizePathname(rawPath = '/') {
+  const trimmed = rawPath.split('?')[0].split('#')[0] || '/'
+  if (trimmed === '/') return '/'
+  return trimmed.replace(/\/+$/, '') || '/'
+}
+
 function normalizeRoutePath(rawPath = '/') {
-  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath
+  const path = normalizePathname(rawPath)
   if (path === '/en') return '/en'
   const sorted = [...KNOWN_ROUTES].filter((r) => r !== '/').sort((a, b) => b.length - a.length)
   for (const r of sorted) {
@@ -38,25 +44,23 @@ function normalizeRoutePath(rawPath = '/') {
       return r
     }
   }
-  return '/'
+  return path === '/' ? '/' : '/404'
 }
 
-function getRouteFromLocation() {
-  if (typeof window === 'undefined') return '/'
+function getLocationState() {
+  if (typeof window === 'undefined') return { route: '/', pathname: '/' }
 
   // 1. Single Page App (SPA) redirect support for GitHub Pages 404 (e.g. /?/store)
   const search = window.location.search || ''
   if (search.startsWith('?/')) {
     const cleanSearch = search.slice(1).replace(/~and~/g, '&')
     const [pathPart, queryPart] = cleanSearch.split('&')
-    const matched = normalizeRoutePath(pathPart)
-    if (matched !== '/' || pathPart === '/' || pathPart === '/en' || pathPart === '/en/') {
-      try {
-        const newUrl = pathPart + (queryPart ? `?${queryPart}` : '') + (window.location.hash || '')
-        window.history.replaceState(null, '', newUrl)
-      } catch {}
-      return matched
-    }
+    const cleanPath = normalizePathname(pathPart)
+    try {
+      const newUrl = pathPart + (queryPart ? `?${queryPart}` : '') + (window.location.hash || '')
+      window.history.replaceState(null, '', newUrl)
+    } catch {}
+    return { route: normalizeRoutePath(cleanPath), pathname: cleanPath }
   }
 
   // 2. Backwards-compatibility: If URL contains hash like `/#/store` or `#/projects`, normalize it to clean path
@@ -64,26 +68,24 @@ function getRouteFromLocation() {
   if (hash.startsWith('#/')) {
     const cleanHash = hash.replace(/^#\/?/, '/')
     const [matchedPath] = cleanHash.split('#')
-    const matched = normalizeRoutePath(matchedPath)
-    if (matched !== '/') {
-      try {
-        window.history.replaceState(null, '', matchedPath)
-      } catch {}
-      return matched
-    }
+    const cleanPath = normalizePathname(matchedPath)
+    try {
+      window.history.replaceState(null, '', cleanPath)
+    } catch {}
+    return { route: normalizeRoutePath(cleanPath), pathname: cleanPath }
   }
 
   // 3. Canonical HTML5 pathname check
-  return normalizeRoutePath(window.location.pathname || '/')
+  const cleanPath = normalizePathname(window.location.pathname || '/')
+  return { route: normalizeRoutePath(cleanPath), pathname: cleanPath }
 }
 
 export function RouterProvider({ children }) {
-  const [route, setRoute] = useState(getRouteFromLocation)
+  const [loc, setLoc] = useState(getLocationState)
 
   useEffect(() => {
     const handleLocationChange = () => {
-      const nextRoute = getRouteFromLocation()
-      setRoute(nextRoute)
+      setLoc(getLocationState())
 
       // Support sub-anchor scrolling (e.g. /services#irrigation)
       const hash = window.location.hash
@@ -108,8 +110,7 @@ export function RouterProvider({ children }) {
     if (typeof window === 'undefined') return
     const normalized = nextPath.startsWith('/') ? nextPath : `/${nextPath}`
     const [pathPart, anchorPart] = normalized.split('#')
-
-    const targetRoute = normalizeRoutePath(pathPart)
+    const cleanPath = normalizePathname(pathPart)
 
     const targetUrl = anchorPart ? `${pathPart}#${anchorPart}` : pathPart
     if (options.replace) {
@@ -118,7 +119,7 @@ export function RouterProvider({ children }) {
       window.history.pushState(null, '', targetUrl)
     }
 
-    setRoute(targetRoute)
+    setLoc({ route: normalizeRoutePath(cleanPath), pathname: cleanPath })
 
     if (anchorPart) {
       setTimeout(() => {
@@ -131,7 +132,7 @@ export function RouterProvider({ children }) {
   }
 
   return (
-    <RouterContext.Provider value={{ route, navigate }}>
+    <RouterContext.Provider value={{ route: loc.route, pathname: loc.pathname, navigate }}>
       {children}
     </RouterContext.Provider>
   )
