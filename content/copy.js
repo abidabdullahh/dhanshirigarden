@@ -58,7 +58,7 @@ export const copy = {
         href: '/services/rooftop-garden',
         title: 'ছাদবাগান',
         line: 'ড্রেইনেজ ফিল্টার, হালকা মাটি ও ওয়াটারপ্রুফিংসহ নির্মাণ',
-        image: '/images/landscape/hero-rooftop-terrace-gulshan.jpg',
+        image: '/images/redesign/hero-rooftop-daylight.jpg',
         imageAlt: 'ছাদবাগান নকশা ও নির্মাণ',
       },
       {
@@ -90,7 +90,7 @@ export const copy = {
         href: '/services/garden-care',
         title: 'বাগান পরিচর্যা',
         line: 'মালি ও কৃষিবিদের তত্ত্বাবধানে সাপ্তাহিক ও মাসিক সেবা',
-        image: '/images/landscape/service-smart-micro-irrigation.jpg',
+        image: '/images/redesign/service-garden-care-daylight.jpg',
         imageAlt: 'নিয়মিত বাগান পরিচর্যা ও সেচ সেবা',
       },
       {
@@ -173,7 +173,7 @@ export const copy = {
       hero: {
         title: 'আপনার ছাদ ও আঙিনা হোক সবুজের ঠিকানা',
         text: 'ঢাকা ও নওগাঁয় ল্যান্ডস্কেপ ডিজাইন, ছাদবাগান, কার্পেট ঘাসের লন ও নিয়মিত বাগান পরিচর্যা।',
-        image: '/images/landscape/hero-rooftop-terrace-gulshan.jpg',
+        image: '/images/redesign/hero-rooftop-daylight.jpg',
         imageAlt: 'সবুজ গাছপালায় সাজানো আধুনিক ছাদবাগান',
       },
       servicesHeading: 'আমাদের সেবাসমূহ',
@@ -459,7 +459,7 @@ export const copy = {
         href: '/en/services/rooftop-garden',
         title: 'Rooftop garden',
         line: 'Built with drainage filter, light soil and waterproofing',
-        image: '/images/landscape/hero-rooftop-terrace-gulshan.jpg',
+        image: '/images/redesign/hero-rooftop-daylight.jpg',
         imageAlt: 'Rooftop garden design and build',
       },
       {
@@ -491,7 +491,7 @@ export const copy = {
         href: '/en/services/garden-care',
         title: 'Garden care',
         line: 'Weekly and monthly care by gardeners and agriculturists',
-        image: '/images/landscape/service-smart-micro-irrigation.jpg',
+        image: '/images/redesign/service-garden-care-daylight.jpg',
         imageAlt: 'Garden care and irrigation service',
       },
       {
@@ -574,7 +574,7 @@ export const copy = {
       hero: {
         title: 'Make your rooftop and yard a home for green',
         text: 'Landscape design, rooftop gardens, carpet-grass lawns and garden care in Dhaka and Naogaon.',
-        image: '/images/landscape/hero-rooftop-terrace-gulshan.jpg',
+        image: '/images/redesign/hero-rooftop-daylight.jpg',
         imageAlt: 'Modern rooftop garden with greenery',
       },
       servicesHeading: 'Our services',
