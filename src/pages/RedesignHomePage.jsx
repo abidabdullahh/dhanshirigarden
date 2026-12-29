@@ -25,7 +25,6 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
   const h = c.home
   const contactHref = localePath('/contact', lang)
   const aboutHref = localePath('/about', lang)
-  const doctorHref = localePath('/plant-doctor', lang)
   const whatsappHref = buildWhatsAppUrl()
   const latestProjects = projectsData.slice(0, 3)
 
@@ -175,23 +174,8 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
         </div>
       </section>
 
-      {/* H9 Plant Doctor */}
-      <section className="dg-section dg-section-tint" aria-labelledby="dg-doctor-heading">
-        <div className="dg-container">
-          <div className="dg-doctor-box">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <h2 id="dg-doctor-heading">{h.plantDoctor.heading}</h2>
-              <p className="dg-muted">{h.plantDoctor.text}</p>
-            </div>
-            <Button href={doctorHref} variant="primary" onClick={(e) => go(e, doctorHref)}>
-              {h.plantDoctor.cta}
-            </Button>
-          </div>
-        </div>
-      </section>
-
       {/* H10 FAQ */}
-      <section id="faq" className="dg-section" aria-labelledby="dg-faq-heading">
+      <section id="faq" className="dg-section dg-section-tint" aria-labelledby="dg-faq-heading">
         <div className="dg-container" style={{ maxWidth: '52rem' }}>
           <h2 id="dg-faq-heading" className="dg-section-title">
             {h.faqHeading}

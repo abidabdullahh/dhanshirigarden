@@ -56,7 +56,14 @@ export default function RedesignBlogPage({ slug = '', lang = 'bn', onNavigate })
     <Layout lang={lang} currentPath={localePath('/blog', lang)} onNavigate={onNavigate}>
       <section className="dg-section">
         <div className="dg-container">
-          <h1 className="dg-section-title">{bp.heading}</h1>
+          <div style={{ marginBottom: 'var(--s3)' }}>
+            <h1>{bp.heading}</h1>
+            {bp.intro && (
+              <p className="dg-muted" style={{ marginTop: '0.75rem' }}>
+                {bp.intro}
+              </p>
+            )}
+          </div>
           {articles.length === 0 ? (
             <div className="dg-box dg-muted">
               <p>{bp.empty}</p>
@@ -68,9 +75,14 @@ export default function RedesignBlogPage({ slug = '', lang = 'bn', onNavigate })
                 return (
                   <article key={article.slug} className="dg-box" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     <span className="dg-badge-soil">{bp.draftBadge}</span>
-                    <h2>{article.title}</h2>
+                    <h2 style={{ fontSize: 'var(--fs-h3)' }}>{article.title}</h2>
                     <p className="dg-muted dg-sm">{article.body}</p>
-                    <a href={href} className="dg-inline-link" onClick={(e) => go(e, href)}>
+                    <a
+                      href={href}
+                      className="dg-inline-link"
+                      style={{ marginTop: 'auto' }}
+                      onClick={(e) => go(e, href)}
+                    >
                       {bp.readMore}
                     </a>
                   </article>

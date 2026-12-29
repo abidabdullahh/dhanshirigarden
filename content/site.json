@@ -11,7 +11,7 @@
   },
   "freeConsultation": false,
   "showCarePlans": false,
-  "publishBlogDrafts": false,
+  "publishBlogDrafts": true,
   "social": {
     "facebook": "https://www.facebook.com/dhanshirigarden/",
     "instagram": "",

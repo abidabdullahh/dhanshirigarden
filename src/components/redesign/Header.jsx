@@ -24,13 +24,12 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
   const navItems = [
     ...(hasProjects ? [{ href: localePath('/projects', lang), label: c.nav.projects }] : []),
     ...(hasProjects ? [{ href: localePath('/gallery', lang), label: c.nav.gallery }] : []),
-    { href: localePath('/plant-doctor', lang), label: c.nav.plantDoctor },
     ...(showBlog ? [{ href: localePath('/blog', lang), label: c.nav.blog }] : []),
     { href: localePath('/about', lang), label: c.nav.about },
     { href: localePath('/contact', lang), label: c.nav.contact },
   ]
 
-  const serviceLinks = c.services.filter((s) => s.slug !== 'plant-doctor')
+  const serviceLinks = c.services
   const langSwitchHref = alternateLangPath(currentPath, lang)
   const contactHref = localePath('/contact', lang)
   const homeHref = localePath('/', lang)

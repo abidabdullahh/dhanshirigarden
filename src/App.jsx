@@ -21,9 +21,7 @@ const RedesignNotFoundPage = lazy(() => import('./pages/RedesignNotFoundPage'))
 const StorePage = lazy(() => import('./pages/StorePage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const ToolkitPage = lazy(() => import('./pages/ToolkitPage'))
-const PlantDoctorPage = lazy(() => import('./pages/PlantDoctorPage'))
 const StudioPage = lazy(() => import('./pages/StudioPage'))
-const PlantWikiPage = lazy(() => import('./pages/PlantWikiPage'))
 
 function PageFallback() {
   return (
@@ -171,24 +169,13 @@ function MainContent() {
       </Suspense>
     )
   }
-  if (route === '/plant-doctor' || route === '/doctor' || route === '/en/plant-doctor') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <PlantDoctorPage />
-      </Suspense>
-    )
+  if (route === '/plant-doctor' || route === '/doctor' || route === '/en/plant-doctor' || route === '/plant-wiki' || route === '/wiki') {
+    return <RedesignHomePage lang={lang} onNavigate={handleNavigate} />
   }
   if (route === '/studio') {
     return (
       <Suspense fallback={<PageFallback />}>
         <StudioPage />
-      </Suspense>
-    )
-  }
-  if (route === '/plant-wiki' || route === '/wiki') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <PlantWikiPage />
       </Suspense>
     )
   }

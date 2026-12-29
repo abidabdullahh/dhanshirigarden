@@ -25,8 +25,7 @@ export const copy = {
       services: 'সেবাসমূহ',
       projects: 'প্রকল্প',
       gallery: 'গ্যালারি',
-      plantDoctor: 'উদ্ভিদ ডাক্তার',
-      blog: 'ব্লগ',
+      blog: 'সবুজের পাতা',
       about: 'আমাদের কথা',
       contact: 'যোগাযোগ',
       privacy: 'গোপনীয়তা',
@@ -92,14 +91,6 @@ export const copy = {
         line: 'মালি ও কৃষিবিদের তত্ত্বাবধানে সাপ্তাহিক ও মাসিক সেবা',
         image: '/images/redesign/service-garden-care-daylight.jpg',
         imageAlt: 'নিয়মিত বাগান পরিচর্যা ও সেচ সেবা',
-      },
-      {
-        slug: 'plant-doctor',
-        href: '/plant-doctor',
-        title: 'উদ্ভিদ ডাক্তার',
-        line: 'পাতার ছবি দিয়ে রোগের প্রাথমিক ধারণা নিন',
-        image: '/images/nursery/nursery-kamini-greenhouse.jpg',
-        imageAlt: 'উদ্ভিদ ডাক্তার — পাতার ছবি দিয়ে রোগ নির্ণয়',
       },
     ],
     projects: {
@@ -193,11 +184,6 @@ export const copy = {
         image: '/amir-ali.jpg',
         imageAlt: 'জনাব আমির আলী — ধানসিঁড়ি গার্ডেনের প্রতিষ্ঠাতা ও প্রধান কৃষি পরামর্শক',
         linkLabel: 'আমাদের সম্পর্কে আরও জানুন',
-      },
-      plantDoctor: {
-        heading: 'উদ্ভিদ ডাক্তার',
-        text: 'গাছ অসুস্থ? ছবি তুলুন, পরামর্শ নিন।',
-        cta: 'উদ্ভিদ ডাক্তার খুলুন',
       },
       faqHeading: 'সচরাচর জিজ্ঞাসা',
       faqs: [
@@ -340,8 +326,9 @@ export const copy = {
       nextLabel: 'পরের ছবি',
     },
     blogPage: {
-      title: 'ব্লগ | ধানসিঁড়ি গার্ডেন',
-      heading: 'ব্লগ',
+      title: 'সবুজের পাতা — ছাদ ও আঙিনার কথা | ধানসিঁড়ি গার্ডেন',
+      heading: 'সবুজের পাতা: ছাদ ও আঙিনার কথা',
+      intro: 'বাংলাদেশের আবহাওয়া, মাটি, ড্রেইনেজ ও গাছের যত্ন নিয়ে আমাদের মাঠপর্যায়ের নোট ও নির্দেশিকা।',
       draftBadge: 'উদ্যানতত্ত্ববিদের পর্যালোচনার জন্য খসড়া',
       readMore: 'পড়ুন',
       backLabel: 'সব লেখায় ফিরে যান',
@@ -387,11 +374,11 @@ export const copy = {
       sections: [
         {
           heading: 'কী তথ্য সংগ্রহ করা হয়',
-          body: 'যোগাযোগ ফর্মে আপনি যে নাম, মোবাইল নম্বর, সেবা, এলাকা, আকার ও বার্তা দেন, তা শুধু আপনার সাথে যোগাযোগ ও পরামর্শ দেওয়ার কাজে ব্যবহৃত হয়। উদ্ভিদ ডাক্তারে আপলোড করা ছবি রোগের প্রাথমিক ধারণা দেওয়ার জন্য প্রক্রিয়া করা হয় এবং সংরক্ষণ করা হয় না।',
+          body: 'যোগাযোগ ফর্মে আপনি যে নাম, মোবাইল নম্বর, সেবা, এলাকা, আকার ও বার্তা দেন, তা শুধু আপনার সাথে যোগাযোগ ও পরামর্শ দেওয়ার কাজে ব্যবহৃত হয়।',
         },
         {
           heading: 'বাহ্যিক সেবা',
-          body: 'ফর্ম এন্ডপয়েন্ট চালু না থাকলে আপনার পূরণ করা তথ্য আপনার অনুমতিতে হোয়াটসঅ্যাপ (wa.me) এ খোলা হয়। উদ্ভিদ ডাক্তার চালু থাকলে ছবি ক্লাউডফ্লেয়ার ওয়ার্কারের মাধ্যমে এআই বিশ্লেষণ সেবায় পাঠানো হয় এবং ব্রাউজারে ছবি সংকুচিত করে অবস্থানগত মেটাডেটা বাদ দেওয়ার চেষ্টা করা হয়।',
+          body: 'ফর্ম এন্ডপয়েন্ট চালু না থাকলে আপনার পূরণ করা তথ্য আপনার অনুমতিতে হোয়াটসঅ্যাপ (wa.me) এ খোলা হয়।',
         },
         {
           heading: 'তথ্য মুছে ফেলার অনুরোধ',
@@ -426,8 +413,7 @@ export const copy = {
       services: 'Services',
       projects: 'Projects',
       gallery: 'Gallery',
-      plantDoctor: 'Plant Doctor',
-      blog: 'Blog',
+      blog: 'Green Notes',
       about: 'About',
       contact: 'Contact',
       privacy: 'Privacy',
@@ -493,14 +479,6 @@ export const copy = {
         line: 'Weekly and monthly care by gardeners and agriculturists',
         image: '/images/redesign/service-garden-care-daylight.jpg',
         imageAlt: 'Garden care and irrigation service',
-      },
-      {
-        slug: 'plant-doctor',
-        href: '/en/plant-doctor',
-        title: 'Plant Doctor',
-        line: 'Get a first diagnosis from a leaf photo',
-        image: '/images/nursery/nursery-kamini-greenhouse.jpg',
-        imageAlt: 'Plant Doctor leaf diagnosis',
       },
     ],
     projects: {
@@ -594,11 +572,6 @@ export const copy = {
         image: '/amir-ali.jpg',
         imageAlt: 'Mr. Amir Ali, founder and chief agricultural consultant of Dhanshiri Garden',
         linkLabel: 'More about us',
-      },
-      plantDoctor: {
-        heading: 'Plant Doctor',
-        text: 'Sick plant? Take a photo and get advice.',
-        cta: 'Open Plant Doctor',
       },
       faqHeading: 'Frequently asked questions',
       faqs: [
@@ -741,8 +714,9 @@ export const copy = {
       nextLabel: 'Next photo',
     },
     blogPage: {
-      title: 'Blog | Dhanshiri Garden',
-      heading: 'Blog',
+      title: 'The Green Journal | Dhanshiri Garden',
+      heading: 'The Green Journal: Field Notes from Dhaka & Naogaon',
+      intro: 'Practical guides on rooftop soil, drainage, carpet lawns and plant care for Bangladesh.',
       draftBadge: 'Draft pending horticulturist review',
       readMore: 'Read article',
       backLabel: 'Back to blog',
@@ -788,11 +762,11 @@ export const copy = {
       sections: [
         {
           heading: 'What we collect',
-          body: 'The enquiry form collects the name, mobile number, service, location, area and message you choose to share, used only to respond to your request. Plant Doctor photos are processed solely to provide a preliminary diagnosis and are not stored.',
+          body: 'The enquiry form collects the name, mobile number, service, location, area and message you choose to share, used only to respond to your request.',
         },
         {
           heading: 'External services',
-          body: 'When no form endpoint is configured, submitting opens WhatsApp (wa.me) with your entered fields so you decide whether to send them. When Plant Doctor is configured, compressed images are forwarded via our Cloudflare Worker to the AI analysis provider without storing photos.',
+          body: 'When no form endpoint is configured, submitting opens WhatsApp (wa.me) with your entered fields so you decide whether to send them.',
         },
         {
           heading: 'Request deletion',
