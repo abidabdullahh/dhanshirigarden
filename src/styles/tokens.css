@@ -1975,6 +1975,78 @@ html[lang='bn'] .dg-root * {
   color: var(--muted);
 }
 
+.dg-filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dg-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dg-search-wrap {
+  position: relative;
+  flex: 1 1 18rem;
+}
+
+.dg-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.dg-search-input {
+  padding-left: 2.65rem !important;
+}
+
+.dg-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dg-filter-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--soil);
+}
+
+.dg-count-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.dg-count-pill {
+  margin-left: 0.35rem;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-load-more {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dg-root,
   .dg-root *,
