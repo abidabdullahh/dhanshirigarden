@@ -99,6 +99,8 @@ try {
   const ServiceDetail = (await server.ssrLoadModule('/src/pages/RedesignServiceDetailPage.jsx')).default
   const About = (await server.ssrLoadModule('/src/pages/RedesignAboutPage.jsx')).default
   const Contact = (await server.ssrLoadModule('/src/pages/RedesignContactPage.jsx')).default
+  const Projects = (await server.ssrLoadModule('/src/pages/RedesignProjectsPage.jsx')).default
+  const Gallery = (await server.ssrLoadModule('/src/pages/RedesignGalleryPage.jsx')).default
   const Blog = (await server.ssrLoadModule('/src/pages/RedesignBlogPage.jsx')).default
   const Privacy = (await server.ssrLoadModule('/src/pages/RedesignPrivacyPage.jsx')).default
   const NotFound = (await server.ssrLoadModule('/src/pages/RedesignNotFoundPage.jsx')).default
@@ -114,6 +116,9 @@ try {
     else if (clean.startsWith('/services/')) element = React.createElement(ServiceDetail, { slug: clean.slice(10), lang })
     else if (clean === '/about') element = React.createElement(About, { lang })
     else if (clean === '/contact') element = React.createElement(Contact, { lang })
+    else if (clean === '/projects') element = React.createElement(Projects, { lang })
+    else if (clean.startsWith('/projects/')) element = React.createElement(Projects, { slug: clean.slice(10), lang })
+    else if (clean === '/gallery') element = React.createElement(Gallery, { lang })
     else if (clean === '/blog') element = React.createElement(Blog, { lang })
     else if (clean.startsWith('/blog/')) element = React.createElement(Blog, { slug: clean.slice(6), lang })
     else if (clean === '/privacy') element = React.createElement(Privacy, { lang })

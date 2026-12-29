@@ -89,6 +89,9 @@ export default function RedesignProjectsPage({ slug = '', lang = 'bn', onNavigat
     )
   }
 
+  const availableTypes = [...new Set(projectsData.map((p) => p.type))]
+  const availableCities = [...new Set(projectsData.map((p) => p.city))]
+
   const filtered = projectsData.filter(
     (p) =>
       (typeFilter === 'all' || p.type === typeFilter) &&
@@ -116,7 +119,7 @@ export default function RedesignProjectsPage({ slug = '', lang = 'bn', onNavigat
                 >
                   {pp.allFilter}
                 </button>
-                {Object.entries(c.projects.types).map(([key, label]) => (
+                {availableTypes.map((key) => (
                   <button
                     key={key}
                     type="button"
@@ -124,7 +127,7 @@ export default function RedesignProjectsPage({ slug = '', lang = 'bn', onNavigat
                     aria-pressed={typeFilter === key}
                     onClick={() => setTypeFilter(key)}
                   >
-                    {label}
+                    {c.projects.types[key] || key}
                   </button>
                 ))}
               </div>
@@ -137,7 +140,7 @@ export default function RedesignProjectsPage({ slug = '', lang = 'bn', onNavigat
                 >
                   {pp.allFilter}
                 </button>
-                {Object.entries(c.projects.cities).map(([key, label]) => (
+                {availableCities.map((key) => (
                   <button
                     key={key}
                     type="button"
@@ -145,11 +148,11 @@ export default function RedesignProjectsPage({ slug = '', lang = 'bn', onNavigat
                     aria-pressed={cityFilter === key}
                     onClick={() => setCityFilter(key)}
                   >
-                    {label}
+                    {c.projects.cities[key] || key}
                   </button>
                 ))}
               </div>
-              <div className="dg-grid">
+              <div className="dg-projects-grid">
                 {filtered.map((project) => (
                   <ProjectCard
                     key={project.slug}
@@ -159,6 +162,7 @@ export default function RedesignProjectsPage({ slug = '', lang = 'bn', onNavigat
                   />
                 ))}
               </div>
+              <p className="dg-projects-note">{c.home.projectsNote}</p>
             </>
           )}
         </div>

@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
 import { Check } from 'lucide-react'
 import {
+  CarePlans,
+  DripIrrigationSection,
   EnquiryForm,
   FAQ,
   Layout,
   ProcessSteps,
   ProjectCard,
+  SectorsSection,
 } from '../components/redesign'
 import { getCopy, localePath, projectsData, siteConfig } from '../lib/redesign'
 
@@ -78,27 +81,14 @@ export default function RedesignServiceDetailPage({ slug, lang = 'bn', onNavigat
       </section>
 
       {/* Optional Care Plans (only when siteConfig.showCarePlans is true) */}
-      {showCareTiers && (
-        <section className="dg-section" aria-labelledby="dg-care-tiers-heading">
-          <div className="dg-container">
-            <h2 id="dg-care-tiers-heading" className="dg-section-title">
-              {sp.careTiersHeading}
-            </h2>
-            <div className="dg-grid">
-              {sp.careTiers.map((tier) => (
-                <div key={tier.name} className="dg-box">
-                  <h3>{tier.name}</h3>
-                  <p className="dg-muted" style={{ marginTop: '0.5rem' }}>
-                    {tier.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="dg-muted dg-sm" style={{ marginTop: '1rem' }}>
-              {sp.careTiersNote}
-            </p>
-          </div>
-        </section>
+      {showCareTiers && <CarePlans lang={lang} />}
+
+      {/* Large-scale Sectors on Landscape Design page */}
+      {slug === 'landscape-design' && <SectorsSection lang={lang} />}
+
+      {/* Dynamic Drip Irrigation on Vertical & Rooftop pages */}
+      {(slug === 'vertical-garden' || slug === 'rooftop-garden') && (
+        <DripIrrigationSection lang={lang} />
       )}
 
       {/* Process (H6) */}

@@ -10,7 +10,7 @@
     "plants": 30000
   },
   "freeConsultation": false,
-  "showCarePlans": false,
+  "showCarePlans": true,
   "publishBlogDrafts": true,
   "social": {
     "facebook": "https://www.facebook.com/dhanshirigarden/",
