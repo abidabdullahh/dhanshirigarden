@@ -14,15 +14,17 @@ export default function RedesignAboutPage({ lang = 'bn', onNavigate }) {
     <Layout lang={lang} currentPath={localePath('/about', lang)} onNavigate={onNavigate}>
       <section className="dg-section">
         <div className="dg-container dg-split">
-          <div className="dg-portrait">
-            <img
-              src="/amir-ali.jpg"
-              alt={c.home.founder.imageAlt}
-              width="800"
-              height="1000"
-              loading="eager"
-              decoding="async"
-            />
+          <div className="dg-portrait-wrap">
+            <div className="dg-portrait">
+              <img
+                src="/amir-ali.jpg"
+                alt={c.home.founder.imageAlt}
+                width="800"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
           <div className="dg-split-copy">
             <h1>{ap.heading}</h1>

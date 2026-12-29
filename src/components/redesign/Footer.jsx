@@ -53,7 +53,7 @@ export default function Footer({ lang = 'bn', onNavigate }) {
           </div>
 
           <div>
-            <strong>{c.footer.servicesHeading}</strong>
+            <strong className="dg-footer-heading">{c.footer.servicesHeading}</strong>
             <ul className="dg-footer-list">
               {c.services.map((service) => (
                 <li key={service.slug}>
@@ -70,7 +70,7 @@ export default function Footer({ lang = 'bn', onNavigate }) {
           </div>
 
           <div>
-            <strong>{c.footer.contactHeading}</strong>
+            <strong className="dg-footer-heading">{c.footer.contactHeading}</strong>
             <ul className="dg-footer-list">
               <li>
                 <a

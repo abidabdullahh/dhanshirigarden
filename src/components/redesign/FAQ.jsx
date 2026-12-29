@@ -9,7 +9,7 @@ export default function FAQ({ items = [] }) {
         <details key={item.q} className="dg-faq-item">
           <summary className="dg-faq-summary">
             <span>{item.q}</span>
-            <ChevronDown size={20} aria-hidden="true" style={{ flexShrink: 0 }} />
+            <ChevronDown size={20} aria-hidden="true" className="dg-faq-chevron" />
           </summary>
           <div className="dg-faq-body">
             <p>{item.a}</p>

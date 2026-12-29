@@ -1,4 +1,15 @@
-export default function ServiceCard({ href, image, imageAlt = '', title, line, onNavigate }) {
+import { ArrowRight } from 'lucide-react'
+
+export default function ServiceCard({
+  href,
+  image,
+  imageAlt = '',
+  title,
+  line,
+  indexLabel = '',
+  ctaLabel = '',
+  onNavigate,
+}) {
   const handleClick = (e) => {
     if (onNavigate && href && href.startsWith('/')) {
       e.preventDefault()
@@ -19,10 +30,17 @@ export default function ServiceCard({ href, image, imageAlt = '', title, line, o
             decoding="async"
           />
         )}
+        {indexLabel && <span className="dg-card-index">{indexLabel}</span>}
       </div>
       <div className="dg-card-body">
         <h3>{title}</h3>
         <p className="dg-muted dg-sm">{line}</p>
+        {ctaLabel && (
+          <span className="dg-card-footer">
+            <span>{ctaLabel}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        )}
       </div>
     </a>
   )

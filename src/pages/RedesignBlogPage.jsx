@@ -69,11 +69,11 @@ export default function RedesignBlogPage({ slug = '', lang = 'bn', onNavigate })
               <p>{bp.empty}</p>
             </div>
           ) : (
-            <div className="dg-grid">
+            <div className="dg-blog-grid">
               {articles.map((article) => {
                 const href = localePath(`/blog/${article.slug}`, lang)
                 return (
-                  <article key={article.slug} className="dg-box" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  <article key={article.slug} className="dg-blog-card">
                     <span className="dg-badge-soil">{bp.draftBadge}</span>
                     <h2 style={{ fontSize: 'var(--fs-h3)' }}>{article.title}</h2>
                     <p className="dg-muted dg-sm">{article.body}</p>
