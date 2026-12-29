@@ -4,30 +4,24 @@ import { RouterProvider, useRouter } from './lib/router'
 import { AtmosphereProvider } from './lib/AtmosphereProvider'
 import { AuthProvider } from './lib/AuthContext'
 import { CartProvider } from './lib/CartContext'
-import CartDrawer from './components/layout/CartDrawer'
-import Footer from './components/layout/Footer'
-import Navbar from './components/layout/Navbar'
-import Hero from './components/sections/Hero'
-import IrrigationAutomationEngine from './components/sections/IrrigationAutomationEngine'
-import LawnMowerEngine from './components/sections/LawnMowerEngine'
-import Services from './components/sections/Services'
-import Projects from './components/sections/Projects'
-import DynamicNursery from './components/sections/DynamicNursery'
-import About from './components/sections/About'
-import Contact from './components/sections/Contact'
+import RedesignHomePage from './pages/RedesignHomePage'
+import RedesignContactPage from './pages/RedesignContactPage'
 
-// Code-split Dedicated Standalone Pages
+// Code-split Redesign Pages (§4)
+const RedesignServicesPage = lazy(() => import('./pages/RedesignServicesPage'))
+const RedesignServiceDetailPage = lazy(() => import('./pages/RedesignServiceDetailPage'))
+const RedesignAboutPage = lazy(() => import('./pages/RedesignAboutPage'))
+const RedesignProjectsPage = lazy(() => import('./pages/RedesignProjectsPage'))
+const RedesignGalleryPage = lazy(() => import('./pages/RedesignGalleryPage'))
+const RedesignBlogPage = lazy(() => import('./pages/RedesignBlogPage'))
+const RedesignPrivacyPage = lazy(() => import('./pages/RedesignPrivacyPage'))
+const RedesignNotFoundPage = lazy(() => import('./pages/RedesignNotFoundPage'))
+
+// Code-split Legacy Feature Pages (preserved per REDESIGN.md §0.1 rule 5)
 const StorePage = lazy(() => import('./pages/StorePage'))
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
-const ServicesPage = lazy(() => import('./pages/ServicesPage'))
-const AboutPage = lazy(() => import('./pages/AboutPage'))
-const ContactPage = lazy(() => import('./pages/ContactPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
-const BlogPage = lazy(() => import('./pages/BlogPage'))
 const ToolkitPage = lazy(() => import('./pages/ToolkitPage'))
-const PlantDoctorPage = lazy(() => import('./pages/PlantDoctorPage'))
 const StudioPage = lazy(() => import('./pages/StudioPage'))
-const PlantWikiPage = lazy(() => import('./pages/PlantWikiPage'))
 
 function PageFallback() {
   return (
@@ -42,88 +36,122 @@ function PageFallback() {
   )
 }
 
-function HomePage() {
-  const { t } = useLocale()
-
-  return (
-    <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-forest focus:px-5 focus:py-3 focus:font-semibold focus:text-white"
-      >
-        {t.nav.skip}
-      </a>
-
-      <Navbar />
-      <CartDrawer />
-
-      <main id="main">
-        {/* 1. 3D Glassmorphic Architectural Hero */}
-        <Hero />
-
-        {/* 2. Flagship Irrigation Automation Engine */}
-        <IrrigationAutomationEngine />
-
-        {/* 3. Flagship Bermuda Lawn Mower Engine */}
-        <LawnMowerEngine />
-
-        {/* 4. Six Core Architectural Disciplines (01-06) */}
-        <Services />
-
-        {/* 5. Selected Works / Curated Portfolio Showcase */}
-        <Projects />
-
-        {/* 6. Dynamic Botanical Specimen Nursery */}
-        <DynamicNursery />
-
-        {/* 7. About & DAE Agronomic Heritage */}
-        <About />
-
-        {/* 8. Direct Commission & Site Consultation */}
-        <Contact />
-      </main>
-
-      <Footer />
-    </>
-  )
-}
+const SERVICE_SLUGS = new Set([
+  'rooftop-garden',
+  'landscape-design',
+  'carpet-grass',
+  'vertical-garden',
+  'garden-care',
+])
 
 function MainContent() {
-  const { route } = useRouter()
+  const { route, pathname = '/', navigate } = useRouter()
+  const { setLang } = useLocale()
+  const lang = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'bn'
+  const cleanPath =
+    pathname === '/en' ? '/' : pathname.replace(/^\/en(?=\/|$)/, '') || '/'
 
-  // Standalone Routes
+  const handleNavigate = (href) => {
+    const nextLang = href === '/en' || href.startsWith('/en/') ? 'en' : 'bn'
+    setLang(nextLang)
+    navigate(href)
+  }
+
+  // Redesign Home (BN default + EN under /en/)
+  if (route === '/' || route === '/en') {
+    return <RedesignHomePage lang={lang} onNavigate={handleNavigate} />
+  }
+
+  // Redesign Contact
+  if (route === '/contact' || route === '/en/contact') {
+    return <RedesignContactPage lang={lang} onNavigate={handleNavigate} />
+  }
+
+  // Redesign Services overview + 5 service detail pages
+  if (route === '/services' || route === '/en/services') {
+    const serviceMatch = cleanPath.match(/^\/services\/([^/]+)$/)
+    if (serviceMatch) {
+      const slug = serviceMatch[1]
+      if (SERVICE_SLUGS.has(slug)) {
+        return (
+          <Suspense fallback={<PageFallback />}>
+            <RedesignServiceDetailPage slug={slug} lang={lang} onNavigate={handleNavigate} />
+          </Suspense>
+        )
+      }
+      return (
+        <Suspense fallback={<PageFallback />}>
+          <RedesignNotFoundPage lang={lang} onNavigate={handleNavigate} />
+        </Suspense>
+      )
+    }
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignServicesPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Redesign About
+  if (route === '/about' || route === '/en/about') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignAboutPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Redesign Projects + Case Study detail
+  if (route === '/projects' || route === '/en/projects') {
+    const projectMatch = cleanPath.match(/^\/projects\/([^/]+)$/)
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignProjectsPage
+          slug={projectMatch ? projectMatch[1] : ''}
+          lang={lang}
+          onNavigate={handleNavigate}
+        />
+      </Suspense>
+    )
+  }
+
+  // Redesign Gallery
+  if (route === '/gallery' || route === '/en/gallery') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignGalleryPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Redesign Blog + Article detail
+  if (route === '/blog' || route === '/en/blog') {
+    const blogMatch = cleanPath.match(/^\/blog\/([^/]+)$/)
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignBlogPage
+          slug={blogMatch ? blogMatch[1] : ''}
+          lang={lang}
+          onNavigate={handleNavigate}
+        />
+      </Suspense>
+    )
+  }
+
+  // Redesign Privacy
+  if (route === '/privacy' || route === '/en/privacy') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <RedesignPrivacyPage lang={lang} onNavigate={handleNavigate} />
+      </Suspense>
+    )
+  }
+
+  // Standalone Legacy Feature Routes (preserved per REDESIGN.md §0.1 rule 5)
   if (route === '/store') {
     return (
       <Suspense fallback={<PageFallback />}>
         <StorePage />
-      </Suspense>
-    )
-  }
-  if (route === '/services') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <ServicesPage />
-      </Suspense>
-    )
-  }
-  if (route === '/projects') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <ProjectsPage />
-      </Suspense>
-    )
-  }
-  if (route === '/about') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <AboutPage />
-      </Suspense>
-    )
-  }
-  if (route === '/contact') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <ContactPage />
       </Suspense>
     )
   }
@@ -134,13 +162,6 @@ function MainContent() {
       </Suspense>
     )
   }
-  if (route === '/blog') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <BlogPage />
-      </Suspense>
-    )
-  }
   if (route === '/toolkit') {
     return (
       <Suspense fallback={<PageFallback />}>
@@ -148,12 +169,8 @@ function MainContent() {
       </Suspense>
     )
   }
-  if (route === '/plant-doctor' || route === '/doctor') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <PlantDoctorPage />
-      </Suspense>
-    )
+  if (route === '/plant-doctor' || route === '/doctor' || route === '/en/plant-doctor' || route === '/plant-wiki' || route === '/wiki') {
+    return <RedesignHomePage lang={lang} onNavigate={handleNavigate} />
   }
   if (route === '/studio') {
     return (
@@ -162,16 +179,13 @@ function MainContent() {
       </Suspense>
     )
   }
-  if (route === '/plant-wiki' || route === '/wiki') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <PlantWikiPage />
-      </Suspense>
-    )
-  }
 
-  // Default Single-Page Application (Home)
-  return <HomePage />
+  // 404 Not Found
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <RedesignNotFoundPage lang={lang} onNavigate={handleNavigate} />
+    </Suspense>
+  )
 }
 
 export default function App() {

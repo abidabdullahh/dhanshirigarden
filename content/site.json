@@ -1,0 +1,23 @@
+{
+  "phonePrimary": "+8801739203981",
+  "phoneSecondary": "+8801759592324",
+  "whatsapp": "8801739203981",
+  "email": "dhanshirigarden@gmail.com",
+  "stats": {
+    "show": true,
+    "years": 3,
+    "projects": 45,
+    "plants": 30000
+  },
+  "freeConsultation": false,
+  "showCarePlans": false,
+  "publishBlogDrafts": true,
+  "social": {
+    "facebook": "https://www.facebook.com/dhanshirigarden/",
+    "instagram": "",
+    "youtube": ""
+  },
+  "formEndpoint": "",
+  "plantDoctorEndpoint": "",
+  "analyticsId": ""
+}

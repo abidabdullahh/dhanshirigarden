@@ -1,130 +1,228 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- 1. Home Page -->
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.dhanshirigarden.com/</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-
-    <image:image>
-      <image:loc>https://www.dhanshirigarden.com/amir-ali.jpg</image:loc>
-      <image:title>জনাব আমির আলী - প্রতিষ্ঠাতা ও প্রধান কৃষি পরামর্শক, ধানসিঁড়ি গার্ডেন</image:title>
-      <image:caption>Mr. Amir Ali - Founder and Chief Agronomy Consultant of Dhanshiri Garden Bangladesh</image:caption>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://images.pexels.com/photos/19053055/pexels-photo-19053055.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>ধানসিঁড়ি গার্ডেন - ফুল ও সবুজে সাজানো ল্যান্ডস্কেপ বাগানপথ</image:title>
-      <image:caption>Dhanshiri Garden sunlit flowering garden path and landscape design in Bangladesh</image:caption>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://images.pexels.com/photos/2962019/pexels-photo-2962019.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>ধানসিঁড়ি গার্ডেন - আধুনিক ছাদবাগান ডিজাইন ও টেরেস ল্যান্ডস্কেপিং</image:title>
-      <image:caption>Dhanshiri Garden modern rooftop terrace garden design and landscaping in Dhaka</image:caption>
-    </image:image>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/" />
   </url>
-
-  <!-- 2. Bangladeshi Horticulture Plant Store -->
   <url>
-    <loc>https://www.dhanshirigarden.com/store</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://images.pexels.com/photos/10812796/pexels-photo-10812796.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>ধানসিঁড়ি নার্সারি প্ল্যান্ট স্টোর - দেশি ও বিদেশি গাছের সংগ্রহ</image:title>
-      <image:caption>Dhanshiri Garden Nursery Plant Store - Authentic acclimatized indoor, rooftop, fruit and ornamental plants</image:caption>
-    </image:image>
+    <loc>https://www.dhanshirigarden.com/en/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/" />
   </url>
-
-  <!-- 3. Projects Showcase -->
-  <url>
-    <loc>https://www.dhanshirigarden.com/projects</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://images.pexels.com/photos/34968591/pexels-photo-34968591.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>ধানসিঁড়ি গার্ডেন প্রকল্পসমূহ - ভার্টিক্যাল গার্ডেন, লন, বাঁশের প্রাচীর ও ওয়াটারবডি</image:title>
-      <image:caption>Dhanshiri Garden Portfolio - Residential, Corporate, Curtain Creeper, Hardscape and Waterbody Projects</image:caption>
-    </image:image>
-  </url>
-
-  <!-- 4. Landscaping Services & Automated Irrigation -->
   <url>
     <loc>https://www.dhanshirigarden.com/services</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://images.pexels.com/photos/4162016/pexels-photo-4162016.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>ল্যান্ডস্কেপ ডিজাইন ও অটোমেটেড সেচ ব্যবস্থাপনা সেবা</image:title>
-      <image:caption>Landscape Architecture, Turf Installation, and Automated Irrigation Systems</image:caption>
-    </image:image>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services" />
   </url>
-
-  <!-- 5. About Us & Credentials -->
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/services</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/services/rooftop-garden</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/rooftop-garden" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/rooftop-garden" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/rooftop-garden" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/services/rooftop-garden</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/rooftop-garden" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/rooftop-garden" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/rooftop-garden" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/services/landscape-design</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/landscape-design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/landscape-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/landscape-design" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/services/landscape-design</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/landscape-design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/landscape-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/landscape-design" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/services/carpet-grass</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/carpet-grass" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/carpet-grass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/carpet-grass" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/services/carpet-grass</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/carpet-grass" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/carpet-grass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/carpet-grass" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/services/vertical-garden</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/vertical-garden" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/vertical-garden" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/vertical-garden" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/services/vertical-garden</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/vertical-garden" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/vertical-garden" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/vertical-garden" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/services/garden-care</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/garden-care" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/garden-care" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/garden-care" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/services/garden-care</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/services/garden-care" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/services/garden-care" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/services/garden-care" />
+  </url>
   <url>
     <loc>https://www.dhanshirigarden.com/about</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/about" />
   </url>
-
-  <!-- 6. Contact & Consultation -->
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/about</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/about" />
+  </url>
   <url>
     <loc>https://www.dhanshirigarden.com/contact</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/contact" />
   </url>
-
-  <!-- 7. Agronomy & Urban Garden Blog -->
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/contact</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/privacy</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/privacy" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/privacy</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/privacy" />
+  </url>
   <url>
     <loc>https://www.dhanshirigarden.com/blog</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog" />
   </url>
   <url>
-    <loc>https://www.dhanshirigarden.com/#blog?post=rooftop-waterproofing-concrete-safety-bangladesh</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.dhanshirigarden.com/en/blog</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog" />
   </url>
-
-  <!-- 8. Rooftop Garden Planner OS & Toolkit -->
   <url>
-    <loc>https://www.dhanshirigarden.com/toolkit</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://www.dhanshirigarden.com/blog/soil-and-drainage</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/soil-and-drainage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/soil-and-drainage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/soil-and-drainage" />
   </url>
-
-  <!-- 9. AI Plant Doctor Diagnosis -->
   <url>
-    <loc>https://www.dhanshirigarden.com/doctor</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://www.dhanshirigarden.com/en/blog/soil-and-drainage</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/soil-and-drainage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/soil-and-drainage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/soil-and-drainage" />
   </url>
-
-  <!-- 10. Interactive 3D Garden Studio & CAD Estimator -->
   <url>
-    <loc>https://www.dhanshirigarden.com/studio</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://www.dhanshirigarden.com/blog/bermuda-lawn</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/bermuda-lawn" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/bermuda-lawn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/bermuda-lawn" />
   </url>
-
-  <!-- 11. Botanical Encyclopedia & Plant Identifier -->
   <url>
-    <loc>https://www.dhanshirigarden.com/wiki</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://www.dhanshirigarden.com/en/blog/bermuda-lawn</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/bermuda-lawn" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/bermuda-lawn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/bermuda-lawn" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/blog/mealybug-and-fungus</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/mealybug-and-fungus" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/mealybug-and-fungus" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/mealybug-and-fungus" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/blog/mealybug-and-fungus</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/mealybug-and-fungus" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/mealybug-and-fungus" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/mealybug-and-fungus" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/blog/container-fruit</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/container-fruit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/container-fruit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/container-fruit" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/blog/container-fruit</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/container-fruit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/container-fruit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/container-fruit" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/blog/winter-vegetables</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/winter-vegetables" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/winter-vegetables" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/winter-vegetables" />
+  </url>
+  <url>
+    <loc>https://www.dhanshirigarden.com/en/blog/winter-vegetables</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.dhanshirigarden.com/blog/winter-vegetables" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanshirigarden.com/en/blog/winter-vegetables" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanshirigarden.com/blog/winter-vegetables" />
   </url>
 </urlset>
