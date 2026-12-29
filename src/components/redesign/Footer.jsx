@@ -1,4 +1,3 @@
-import { LogoMark } from '../ui/Logo'
 import { socialIcons } from '../ui/socialIcons'
 import { trackEvent } from '../../lib/analytics'
 import { getActiveSocials, getCopy, localePath, siteConfig } from '../../lib/redesign'
@@ -20,10 +19,19 @@ export default function Footer({ lang = 'bn', onNavigate }) {
       <div className="dg-container">
         <div className="dg-footer-grid">
           <div>
-            <div className="dg-logo" style={{ marginBottom: '0.5rem' }}>
-              <LogoMark className="dg-logo-mark" />
-              <span>{c.brand.name}</span>
-            </div>
+            <a
+              href={localePath('/', lang)}
+              className="dg-footer-logo-link"
+              onClick={(e) => go(e, localePath('/', lang))}
+            >
+              <img
+                src="/images/brand/logo-vertical-green.svg"
+                alt={c.brand.name}
+                width="200"
+                height="102"
+                className="dg-footer-logo-img"
+              />
+            </a>
             <p className="dg-muted dg-sm">{c.brand.tagline}</p>
             {socials.length > 0 && (
               <div style={{ marginTop: '1rem' }}>

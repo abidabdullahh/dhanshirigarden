@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { LogoMark } from '../ui/Logo'
 import Button from './Button'
 import { trackEvent } from '../../lib/analytics'
 import {
@@ -83,11 +82,13 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
       <header className={`dg-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="dg-container dg-header-inner">
           <a href={homeHref} className="dg-logo" onClick={(e) => go(e, homeHref)}>
-            <LogoMark className="dg-logo-mark" />
-            <span className="dg-logo-text">
-              <span>{c.brand.name}</span>
-              <span className="dg-logo-sub">{c.brand.tagline}</span>
-            </span>
+            <img
+              src="/images/brand/logo-horizontal-green.svg"
+              alt={c.brand.name}
+              width="200"
+              height="49"
+              className="dg-logo-img"
+            />
           </a>
 
           <nav className="dg-nav-desktop" aria-label={c.nav.menuAria}>
