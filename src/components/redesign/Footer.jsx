@@ -1,0 +1,120 @@
+import { LogoMark } from '../ui/Logo'
+import { socialIcons } from '../ui/socialIcons'
+import { getActiveSocials, getCopy, localePath, siteConfig } from '../../lib/redesign'
+
+export default function Footer({ lang = 'bn', onNavigate }) {
+  const c = getCopy(lang)
+  const socials = getActiveSocials()
+  const privacyHref = localePath('/privacy', lang)
+
+  const go = (e, href) => {
+    if (onNavigate && href.startsWith('/')) {
+      e.preventDefault()
+      onNavigate(href)
+    }
+  }
+
+  return (
+    <footer className="dg-footer">
+      <div className="dg-container">
+        <div className="dg-footer-grid">
+          <div>
+            <div className="dg-logo" style={{ marginBottom: '0.5rem' }}>
+              <LogoMark className="size-9" />
+              <span>{c.brand.name}</span>
+            </div>
+            <p className="dg-muted dg-sm">{c.brand.tagline}</p>
+            {socials.length > 0 && (
+              <div style={{ marginTop: '1rem' }}>
+                <span className="dg-sm" style={{ fontWeight: 600 }}>
+                  {c.footer.followHeading}
+                </span>
+                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+                  {socials.map(([key, url]) => {
+                    const Icon = socialIcons[key]
+                    if (!Icon) return null
+                    return (
+                      <a
+                        key={key}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={key}
+                        className="dg-menu-btn"
+                      >
+                        <Icon className="size-5" aria-hidden="true" />
+                      </a>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div>
+            <strong>{c.footer.servicesHeading}</strong>
+            <ul className="dg-footer-list">
+              {c.services.map((service) => (
+                <li key={service.slug}>
+                  <a
+                    href={service.href}
+                    className="dg-footer-link"
+                    onClick={(e) => go(e, service.href)}
+                  >
+                    {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <strong>{c.footer.contactHeading}</strong>
+            <ul className="dg-footer-list">
+              <li>
+                <a href={`tel:${siteConfig.phonePrimary}`} className="dg-footer-link">
+                  {siteConfig.phonePrimary}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${siteConfig.phoneSecondary}`} className="dg-footer-link">
+                  {siteConfig.phoneSecondary}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.email}`} className="dg-footer-link">
+                  {siteConfig.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <strong>{c.footer.addressesHeading}</strong>
+            <ul className="dg-footer-list">
+              <li className="dg-muted dg-sm">
+                <strong style={{ color: 'var(--ink)' }}>{c.brand.officeLabel}:</strong>{' '}
+                {c.brand.officeAddress}
+              </li>
+              <li className="dg-muted dg-sm">
+                <strong style={{ color: 'var(--ink)' }}>{c.brand.nurseryLabel}:</strong>{' '}
+                {c.brand.nurseryAddress}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="dg-footer-bottom">
+          <span>{c.footer.rights}</span>
+          <a
+            href={privacyHref}
+            className="dg-footer-link"
+            onClick={(e) => go(e, privacyHref)}
+          >
+            {c.footer.privacyLink}
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
+}
