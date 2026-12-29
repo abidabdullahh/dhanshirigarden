@@ -13,10 +13,11 @@ export default function StatStrip({ lang = 'bn' }) {
   return (
     <section className="dg-stats-section" aria-label={c.stats.heading}>
       <div className="dg-container">
-        <div className="dg-stats">
+        <div className="dg-stats-bar">
           {items.map((item) => (
             <div key={item.label} className="dg-stat-item">
               <span className="dg-stat-value">{item.value}</span>
+              <span className="dg-stat-rule" aria-hidden="true" />
               <span className="dg-muted dg-sm">{item.label}</span>
             </div>
           ))}

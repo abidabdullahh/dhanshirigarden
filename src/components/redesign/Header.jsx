@@ -84,7 +84,10 @@ export default function Header({ lang = 'bn', currentPath = '/', onNavigate }) {
         <div className="dg-container dg-header-inner">
           <a href={homeHref} className="dg-logo" onClick={(e) => go(e, homeHref)}>
             <LogoMark className="dg-logo-mark" />
-            <span>{c.brand.name}</span>
+            <span className="dg-logo-text">
+              <span>{c.brand.name}</span>
+              <span className="dg-logo-sub">{c.brand.tagline}</span>
+            </span>
           </a>
 
           <nav className="dg-nav-desktop" aria-label={c.nav.menuAria}>
