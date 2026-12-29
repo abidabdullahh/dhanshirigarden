@@ -1,5 +1,6 @@
 import { copy } from '../../content/copy.js'
 import siteConfig from '../../content/site.json'
+import projectsData from '../../content/projects.json'
 
 export const SITE_URL = 'https://www.dhanshirigarden.com'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/redesign/hero-rooftop-daylight.jpg`
@@ -187,6 +188,54 @@ export function getRouteMeta(pathname = '/', lang = 'bn') {
     }
   }
 
+  if (clean === '/projects') {
+    return {
+      title: c.projectsPage.title,
+      description: truncateDesc(c.home.projectsNote),
+      canonical,
+      bnUrl,
+      enUrl,
+      schemas: [
+        ...buildBaseBusinessSchemas(),
+        buildBreadcrumbs([homeCrumb, { name: c.projectsPage.heading, path: `${prefix}/projects` }]),
+      ],
+    }
+  }
+
+  const projectMatch = clean.match(/^\/projects\/([^/]+)$/)
+  if (projectMatch) {
+    const project = projectsData.find((p) => p.slug === projectMatch[1])
+    if (project) {
+      return {
+        title: `${project.title?.[lang] || project.slug} | ${c.brand.name}`,
+        description: truncateDesc(project.result?.[lang] || project.solution?.[lang] || ''),
+        canonical,
+        bnUrl,
+        enUrl,
+        schemas: [
+          buildBreadcrumbs([
+            homeCrumb,
+            { name: c.projectsPage.heading, path: `${prefix}/projects` },
+            { name: project.title?.[lang] || project.slug, path: `${prefix}/projects/${project.slug}` },
+          ]),
+        ],
+      }
+    }
+  }
+
+  if (clean === '/gallery') {
+    return {
+      title: c.galleryPage.title,
+      description: truncateDesc(c.home.projectsNote),
+      canonical,
+      bnUrl,
+      enUrl,
+      schemas: [
+        buildBreadcrumbs([homeCrumb, { name: c.galleryPage.heading, path: `${prefix}/gallery` }]),
+      ],
+    }
+  }
+
   if (clean === '/blog') {
     return {
       title: c.blogPage.title,
@@ -262,6 +311,9 @@ export function getPrerenderRoutes() {
     '/contact',
     '/privacy',
   ]
+  if (projectsData.length > 0) {
+    basePaths.push('/projects', '/gallery', ...projectsData.map((p) => `/projects/${p.slug}`))
+  }
   if (siteConfig.publishBlogDrafts) {
     basePaths.push('/blog', ...copy.bn.blogPage.articles.map((a) => `/blog/${a.slug}`))
   }

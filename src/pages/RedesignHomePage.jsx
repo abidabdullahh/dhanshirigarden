@@ -2,11 +2,14 @@ import { useEffect } from 'react'
 import { ArrowRight, Sprout, Stethoscope, Layers, Leaf, MapPin } from 'lucide-react'
 import {
   Button,
+  CarePlans,
   CTABand,
+  DripIrrigationSection,
   FAQ,
   Layout,
   ProcessSteps,
   ProjectCard,
+  SectorsSection,
   ServiceCard,
   StatStrip,
 } from '../components/redesign'
@@ -28,8 +31,9 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
   const isBn = lang === 'bn'
   const contactHref = localePath('/contact', lang)
   const aboutHref = localePath('/about', lang)
+  const projectsHref = localePath('/projects', lang)
   const whatsappHref = buildWhatsAppUrl()
-  const latestProjects = projectsData.slice(0, 3)
+  const latestProjects = projectsData.slice(0, 6)
 
   useEffect(() => {
     document.title =
@@ -128,16 +132,35 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
         </div>
       </section>
 
-      {/* H5 Projects (hidden while empty) */}
+      {/* H5 Projects */}
       {latestProjects.length > 0 && (
         <section id="works" className="dg-section" aria-labelledby="dg-works-heading">
           <div className="dg-container">
-            <div className="dg-section-header">
-              <h2 id="dg-works-heading" className="dg-section-title">
-                {h.projectsHeading}
-              </h2>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '1rem',
+                marginBottom: 'clamp(1.75rem, 1.3rem + 2vw, 3rem)',
+              }}
+            >
+              <div>
+                <span className="dg-eyebrow">
+                  <span className="dg-dot" aria-hidden="true" />
+                  <span>{isBn ? 'ঢাকা প্রিমিয়াম এলাকা' : 'Dhaka Portfolio'}</span>
+                </span>
+                <h2 id="dg-works-heading" className="dg-section-title" style={{ marginBottom: 0 }}>
+                  {h.projectsHeading}
+                </h2>
+              </div>
+              <a href={projectsHref} className="dg-inline-link" onClick={(e) => go(e, projectsHref)}>
+                <span>{isBn ? 'সব প্রকল্প দেখুন' : 'View all projects'}</span>
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
             </div>
-            <div className="dg-grid">
+            <div className="dg-projects-grid">
               {latestProjects.map((project) => (
                 <ProjectCard
                   key={project.slug}
@@ -147,9 +170,19 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
                 />
               ))}
             </div>
+            <p className="dg-projects-note">{h.projectsNote}</p>
           </div>
         </section>
       )}
+
+      {/* Large-scale Sectors (Corporate, Factory, Sports Field, Resort) */}
+      <SectorsSection lang={lang} />
+
+      {/* Dynamic Automated Drip Irrigation Showcase */}
+      <DripIrrigationSection lang={lang} />
+
+      {/* 3-Tier Garden Care Plans */}
+      <CarePlans lang={lang} tint />
 
       {/* H6 Process — connected architectural timeline */}
       <div id="process">

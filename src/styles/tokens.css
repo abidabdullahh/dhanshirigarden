@@ -1646,6 +1646,335 @@ html[lang='bn'] .dg-root * {
   gap: 1rem;
 }
 
+/* Care Plans (3-tier pricing) */
+.dg-plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .dg-plans-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dg-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.dg-plan-card.is-featured {
+  border: 2px solid var(--green);
+  box-shadow: var(--shadow-lg);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(166, 124, 55, 0.08), transparent 45%),
+    var(--surface);
+}
+
+.dg-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dg-plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dg-plan-price {
+  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.5rem);
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-plan-features {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.dg-plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.dg-plan-check {
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.dg-plan-disclaimer {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--brass-soft);
+  border: 1px solid rgba(166, 124, 55, 0.3);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+/* Large-scale Landscaping Sectors (Corporate, Factory, Sports, Resort) */
+.dg-sectors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+@media (min-width: 768px) {
+  .dg-sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dg-sector-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dg-sector-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.dg-sector-media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.dg-sector-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dg-sector-card:hover .dg-sector-media img {
+  transform: scale(1.04);
+}
+
+.dg-sector-body {
+  padding: clamp(1.25rem, 1rem + 1vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Dynamic Drip Irrigation Showcase */
+.dg-drip-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .dg-drip-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.dg-drip-media-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-content: start;
+}
+
+.dg-drip-video-wrap,
+.dg-drip-photo-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  box-shadow: var(--shadow);
+  aspect-ratio: 16 / 9;
+}
+
+.dg-drip-video,
+.dg-drip-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dg-drip-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dg-drip-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dg-drip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: var(--tint);
+  color: var(--muted);
+}
+
+.dg-drip-status.is-active {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.dg-drip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--green);
+  background: var(--surface);
+  color: var(--green);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dg-drip-toggle:hover {
+  background: var(--green-soft);
+}
+
+.dg-drip-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dg-drip-diagram {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.dg-drip-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dg-drip-flow-line {
+  stroke-dasharray: 10 10;
+  animation: dg-flow 1.1s linear infinite;
+}
+
+.dg-drip-drop {
+  animation: dg-drop 1.4s ease-in infinite;
+}
+
+@keyframes dg-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes dg-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(18px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.dg-drip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dg-drip-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.dg-projects-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .dg-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dg-projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dg-projects-note {
+  margin-top: 1.25rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dg-root,
   .dg-root *,
