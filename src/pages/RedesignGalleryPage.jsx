@@ -9,15 +9,22 @@ export default function RedesignGalleryPage({ lang = 'bn', onNavigate }) {
   const [filter, setFilter] = useState('all')
   const [lightboxIdx, setLightboxIdx] = useState(-1)
 
+  const seen = new Set()
   const items = projectsData.flatMap((project) => {
     const imgs = [project.cover, ...(project.images || [])].filter(Boolean)
-    return imgs.map((src) => ({
-      src,
-      type: project.type,
-      alt: project.title?.[lang] || project.slug,
-    }))
+    return imgs.reduce((acc, src) => {
+      if (seen.has(src)) return acc
+      seen.add(src)
+      acc.push({
+        src,
+        type: project.type,
+        alt: project.title?.[lang] || project.slug,
+      })
+      return acc
+    }, [])
   })
 
+  const availableTypes = [...new Set(items.map((item) => item.type))]
   const visible = filter === 'all' ? items : items.filter((item) => item.type === filter)
 
   useEffect(() => {
@@ -61,7 +68,7 @@ export default function RedesignGalleryPage({ lang = 'bn', onNavigate }) {
                 >
                   {gp.allFilter}
                 </button>
-                {Object.entries(c.projects.types).map(([key, label]) => (
+                {availableTypes.map((key) => (
                   <button
                     key={key}
                     type="button"
@@ -72,7 +79,7 @@ export default function RedesignGalleryPage({ lang = 'bn', onNavigate }) {
                       setLightboxIdx(-1)
                     }}
                   >
-                    {label}
+                    {c.projects.types[key] || key}
                   </button>
                 ))}
               </div>

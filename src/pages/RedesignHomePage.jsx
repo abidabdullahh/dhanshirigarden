@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Sprout, Stethoscope, Layers, Leaf, MapPin } from 'lucide-react'
 import {
   Button,
@@ -33,7 +33,11 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
   const aboutHref = localePath('/about', lang)
   const projectsHref = localePath('/projects', lang)
   const whatsappHref = buildWhatsAppUrl()
-  const latestProjects = projectsData.slice(0, 6)
+  const [projectTab, setProjectTab] = useState('all')
+  const projectTypes = [...new Set(projectsData.map((p) => p.type))]
+  const filteredHomeProjects =
+    projectTab === 'all' ? projectsData : projectsData.filter((p) => p.type === projectTab)
+  const latestProjects = filteredHomeProjects.slice(0, 6)
 
   useEffect(() => {
     document.title =
@@ -132,8 +136,8 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
         </div>
       </section>
 
-      {/* H5 Projects */}
-      {latestProjects.length > 0 && (
+      {/* H5 Projects with live filter tabs */}
+      {projectsData.length > 0 && (
         <section id="works" className="dg-section" aria-labelledby="dg-works-heading">
           <div className="dg-container">
             <div
@@ -143,23 +147,54 @@ export default function RedesignHomePage({ lang = 'bn', onNavigate }) {
                 alignItems: 'flex-end',
                 justifyContent: 'space-between',
                 gap: '1rem',
-                marginBottom: 'clamp(1.75rem, 1.3rem + 2vw, 3rem)',
+                marginBottom: '1.5rem',
               }}
             >
               <div>
                 <span className="dg-eyebrow">
                   <span className="dg-dot" aria-hidden="true" />
-                  <span>{isBn ? 'ঢাকা প্রিমিয়াম এলাকা' : 'Dhaka Portfolio'}</span>
+                  <span>
+                    {isBn
+                      ? `${toBanglaDigits(projectsData.length)}টি প্রকল্প · ঢাকা ও বাংলাদেশ`
+                      : `${projectsData.length} projects · Dhaka & Bangladesh`}
+                  </span>
                 </span>
                 <h2 id="dg-works-heading" className="dg-section-title" style={{ marginBottom: 0 }}>
                   {h.projectsHeading}
                 </h2>
               </div>
               <a href={projectsHref} className="dg-inline-link" onClick={(e) => go(e, projectsHref)}>
-                <span>{isBn ? 'সব প্রকল্প দেখুন' : 'View all projects'}</span>
+                <span>
+                  {isBn
+                    ? `সব ${toBanglaDigits(projectsData.length)}টি প্রকল্প দেখুন`
+                    : `View all ${projectsData.length} projects`}
+                </span>
                 <ArrowRight size={17} aria-hidden="true" />
               </a>
             </div>
+
+            <div className="dg-filters">
+              <button
+                type="button"
+                className="dg-filter-btn"
+                aria-pressed={projectTab === 'all'}
+                onClick={() => setProjectTab('all')}
+              >
+                {c.projectsPage.allFilter}
+              </button>
+              {projectTypes.map((typeKey) => (
+                <button
+                  key={typeKey}
+                  type="button"
+                  className="dg-filter-btn"
+                  aria-pressed={projectTab === typeKey}
+                  onClick={() => setProjectTab(typeKey)}
+                >
+                  {c.projects.types[typeKey] || typeKey}
+                </button>
+              ))}
+            </div>
+
             <div className="dg-projects-grid">
               {latestProjects.map((project) => (
                 <ProjectCard
